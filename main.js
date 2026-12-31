@@ -1,5 +1,5 @@
 const pages={
- home:['Home','首页'],about:['About','实验室简介'],news:['News','新闻公告'],research:['Research','研究方向'],people:['Lab Members','实验室成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目'],contact:['Contact','联系我们']
+ home:['Home','首页'],about:['About Us','关于我们'],news:['News','新闻公告'],research:['Research','研究方向'],people:['Lab Members','实验室成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目'],contact:['Contact','联系我们']
 }
 // Add records as {title: ['English','中文'], date: '2026', url: '...'}.
 const records={about:[],news:[
@@ -521,6 +521,18 @@ records.news.sort((a,b)=>b.date.localeCompare(a.date))
 const $=q=>document.querySelector(q)
 let zh=Number(localStorage.getItem('language')==='zh')
 const groups={faculty:['Faculty','教师'],phd:['PhD Students','博士生'],masters:['Master’s Students','硕士生'],undergrad:['Undergraduates','本科生'],alumni:['Alumni','毕业学生'],visiting:['Visiting Scholars','访问学者']}
+function aboutText(){
+ const paragraphs=zh?[
+ '南京大学音频语音与语言处理研究组（ASLP@NJU）由<a href="https://is.nju.edu.cn/xlm/main.htm">薛浏蒙</a>老师领衔，依托南京大学智能科学与技术学院，研究语音、音乐与环境声音的理解与生成。',
+ '一句话里的停顿、笑声和语气，如何影响我们对说话人意图的判断？身处嘈杂的房间，机器人如何听出谁在说话、声音来自哪里？我们从这些日常交流中的问题出发，探索语音识别与合成、情感语音交互、音频语言模型，以及具身智能中的空间听觉。',
+ '我们也关注如何衡量模型在真实场景中的表现。从评估合成语音能否遵循细致的表达指令，到研究如何用自然语言编辑音频，我们通过公开评测、模型和代码，与研究社区分享成果。'
+ ]:[
+ 'Led by <a href="https://is.nju.edu.cn/xlm/main.htm">Liumeng Xue</a>, the Audio, Speech and Language Processing Group (ASLP@NJU) at Nanjing University’s School of Intelligence Science and Technology studies how machines understand and generate speech, music and environmental sounds.',
+ 'How do pauses, laughter and tone change what a listener understands? In a noisy room, how can a robot tell who is speaking and where the voice comes from? These questions guide our work on speech recognition and synthesis, expressive voice interaction, audio language models and spatial hearing for embodied AI.',
+ 'We also study how to evaluate models in real-world settings. Our work ranges from testing how closely synthesized speech follows instructions about delivery to editing audio with natural language. We share benchmarks, models and code with the research community.'
+ ]
+ return '<div class="about-copy">'+paragraphs.map(t=>'<p>'+t+'</p>').join('')+'</div>'
+}
 function render(){
  const [key,group]=location.hash.slice(1).split("/")
  const active=Object.hasOwn(groups,group)?group:"faculty"
@@ -581,11 +593,11 @@ function render(){
  if(section==='projects'||section==='contact')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">ASLP@NJU · GitHub <span>↗</span></a>')
  if(home){
  $('#content h2').insertAdjacentHTML('beforeend','<a href="#news">'+(zh?'全部新闻':'All news')+' →</a>')
- $('#content').insertAdjacentHTML('beforeend','<section class="intro"><img src="logo.jpg" alt=""><div><h2>'+pages.about[zh]+'</h2><p>'+$('#name').textContent+' · '+$('#uni').textContent+'</p><a href="#about">'+(zh?'了解更多':'About the lab')+' →</a></div></section>')
+ $('#content').insertAdjacentHTML('beforeend','<section class="about-home"><h2>'+pages.about[zh]+'</h2>'+aboutText()+'</section>')
 
  }else if(page==='about'){
  $('.empty')?.remove()
- $('#content').insertAdjacentHTML('beforeend','<p>'+$('#name').textContent+' · '+$('#uni').textContent+'</p>')
+ $('#content').insertAdjacentHTML('beforeend',aboutText())
  }
 }
 $('#lang').onclick=()=>{zh=1-zh;localStorage.setItem('language',zh?'zh':'en');render()}
