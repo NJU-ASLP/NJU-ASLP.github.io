@@ -1,8 +1,8 @@
 const pages={
- home:['Home','首页'],news:['News','新闻动态'],research:['Research','研究方向'],people:['People','团队成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目'],contact:['Contact','联系我们']
+ home:['Home','首页'],about:['About','实验室简介'],news:['News','新闻公告'],research:['Research','研究方向'],people:['People','团队成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目'],contact:['Contact','联系我们']
 }
 // Add records as {title: ['English','中文'], date: '2026', url: '...'}.
-const records={news:[],research:[],people:[],publications:[],projects:[],contact:[]}
+const records={about:[],news:[],research:[],people:[],publications:[],projects:[],contact:[]}
 const $=q=>document.querySelector(q)
 let zh=Number(localStorage.getItem('language')==='zh')
 function render(){
@@ -17,7 +17,7 @@ function render(){
  $('#uni').textContent=zh?'南京大学':'Nanjing University'
  $('#nju').textContent=$('#uni').textContent+' ↗'
  $('#name').textContent=zh?'音频、语音与语言处理实验室':'Audio, Speech and Language Processing Laboratory'
- $('.cta').textContent=zh?'探索研究方向':'Explore research'
+
  const section=home?'news':page
  $('#content').innerHTML='<h2>'+(home?(zh?'最新动态':'Latest News'):pages[page][zh])+'</h2>'
  const list=home?records.news.slice(0,4):records[section]
@@ -31,7 +31,14 @@ function render(){
  if(!list.length)$('#content').insertAdjacentHTML('beforeend','<div class="empty">'+(zh?'内容将于近期更新。':home?'No announcements yet.':'Coming soon.')+'</div>')
  if(home && records.news.length>4)$('#content').insertAdjacentHTML('beforeend','<a href="#news">'+(zh?'全部动态':'All news')+' →</a>')
  if(section==='projects'||section==='contact')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">NJU-ASLP · GitHub <span>↗</span></a>')
- if(home)draw()
+ if(home){
+ $('#content h2').insertAdjacentHTML('beforeend','<a href="#news">'+(zh?'全部新闻':'All news')+' →</a>')
+ $('#content').insertAdjacentHTML('beforeend','<section class="intro"><img src="logo.jpg" alt=""><div><h2>'+pages.about[zh]+'</h2><p>'+$('#name').textContent+' · '+$('#uni').textContent+'</p><a href="#about">'+(zh?'了解更多':'About the lab')+' →</a></div></section>')
+ draw()
+ }else if(page==='about'){
+ $('.empty')?.remove()
+ $('#content').insertAdjacentHTML('beforeend','<p>'+$('#name').textContent+' · '+$('#uni').textContent+'</p>')
+ }
 }
 $('#lang').onclick=()=>{zh=1-zh;localStorage.setItem('language',zh?'zh':'en');render()}
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
@@ -62,5 +69,13 @@ for(let k=0;k<3;k++){
  }
 }
 }
+function slide(i){
+ $('#hero').classList.toggle('wave',!!i)
+ document.querySelectorAll('#slides button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+}
+slide(0)
+let timer=setInterval(()=>{if(!document.hidden&&!$('#hero').hidden)slide(Number(!$('#hero').classList.contains('wave')))},7000)
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(timer)
+$('#slides').onclick=e=>{if(e.target.dataset.slide){clearInterval(timer);slide(+e.target.dataset.slide)}}
 window.onresize=draw
 render()
