@@ -48,3 +48,5 @@ footer{background:#17151b;color:#c3bdca}footer .wrap{display:block;padding:38px 
 .related{display:flex;gap:18px;margin-top:5px;color:var(--purple);font-size:14px}
 .row a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:480px){#hero h1{font-size:10.5vw}}
+
+.related{flex-wrap:wrap;gap:6px 18px;font-size:14px}.row>div{min-width:0;overflow-wrap:anywhere}

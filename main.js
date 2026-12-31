@@ -13,10 +13,24 @@ const records={about:[],news:[
  research:[],people:[],publications:[],projects:['Muguet','NIELLE'].map(name=>({title:[name,name],url:'https://nju-aslp.github.io/'+name+'/',links:[['GitHub','https://github.com/NJU-ASLP/'+name]]})),contact:[]}
 records.news.push(...[
   {
+    "date": "2026.12",
+    "title": [
+      "ASLP@NJU and ASLP@NPU won second place with Muguet in the single-model track of the ICASSP 2027 Audio Editing Challenge.",
+      "ASLP@NJU 与 ASLP@NPU 联合团队凭 Muguet 获 ICASSP 2027 音频编辑挑战赛单模型赛道亚军"
+    ],
+    "url": "https://arxiv.org/abs/2612.29252",
+    "links": [
+      [
+        "ICASSP 2027 Audio Editing Challenge",
+        "https://audio-editing-challenge.github.io/"
+      ]
+    ]
+  },
+  {
     "date": "2026.12.14",
     "title": [
-      "SmartGlasses Challenge at IEEE SLT 2026 in Palermo",
-      "团队参与组织 IEEE SLT 2026 SmartGlasses 挑战赛"
+      "Liumeng Xue and collaborators co-organized the SmartGlasses Challenge at IEEE SLT 2026 in Palermo, Italy.",
+      "薛浏蒙老师参与组织 IEEE SLT 2026 SmartGlasses 挑战赛"
     ],
     "url": "https://aslp-lab.github.io/SmartGlasses/",
     "links": []
@@ -24,7 +38,7 @@ records.news.push(...[
   {
     "date": "2026.12.11",
     "title": [
-      "VoiceJudge released for multidimensional speech evaluation and post-training",
+      "Liumeng Xue and collaborators released VoiceJudge, a family of human-aligned reward models for multidimensional speech evaluation and post-training.",
       "VoiceJudge 发布：面向多维语音评估与后训练的奖励模型"
     ],
     "url": "https://arxiv.org/abs/2612.18832",
@@ -42,44 +56,465 @@ records.news.push(...[
   {
     "date": "2026.12",
     "title": [
-      "Preference Optimization for Non-Verbal Vocalization Synthesis published in IEEE Signal Processing Letters",
+      "Liumeng Xue and collaborators’ paper Preference Optimization for Non-Verbal Vocalization Synthesis is now available in IEEE Signal Processing Letters.",
       "非语言发声合成偏好优化研究发表于 IEEE Signal Processing Letters"
     ],
     "url": "https://doi.org/10.1109/LSP.2026.3762497",
     "links": []
   },
   {
+    "date": "2026.11.16",
+    "title": [
+      "Liumeng Xue and collaborators’ four papers in the ISCSLP 2026 challenge sessions covered context-aware TTS, bilingual ASR, nonverbal vocalization synthesis, and rare vocalization recognition. Liumeng Xue also served as a Publicity Chair.",
+      "ISCSLP 2026 挑战赛单元展示四篇论文，涵盖上下文语音合成、双语识别及非语言发声合成与识别，薛浏蒙老师担任宣传主席"
+    ],
+    "url": "https://arxiv.org/abs/2609.14740",
+    "links": [
+      [
+        "bilingual ASR",
+        "https://arxiv.org/abs/2609.09929"
+      ],
+      [
+        "nonverbal vocalization synthesis",
+        "https://arxiv.org/abs/2609.11260"
+      ],
+      [
+        "rare vocalization recognition",
+        "https://arxiv.org/abs/2609.23462"
+      ],
+      [
+        "Publicity Chair",
+        "https://iscslp.org/2026/committees"
+      ]
+    ]
+  },
+  {
     "date": "2026.11.15",
     "title": [
-      "NVVSpeech Challenge at ISCSLP 2026",
-      "团队参与组织 ISCSLP 2026 NVVSpeech 挑战赛"
+      "Liumeng Xue and collaborators co-organized the NVVSpeech Challenge at ISCSLP 2026.",
+      "薛浏蒙老师参与组织 ISCSLP 2026 NVVSpeech 挑战赛"
     ],
     "url": "https://nvvspeech-challenge.github.io/",
     "links": [
       [
-        [
-          "Overview paper",
-          "综述论文"
-        ],
+        "Overview paper",
         "https://arxiv.org/abs/2610.16076"
       ],
       [
-        [
-          "Final results",
-          "最终结果"
-        ],
+        "Final results",
         "https://nvvspeech-challenge.github.io/NVVSpeech-Challenge-Leaderboard/"
+      ]
+    ]
+  },
+  {
+    "date": "2026.11.13",
+    "title": [
+      "MINT-Bench (Oral) won an Outstanding Paper Award at ACM MM 2026. The program also featured PodEval (Poster) and MER 2026 (Grand Challenge).",
+      "MINT-Bench 获 ACM MM 2026 杰出论文奖，PodEval 与 MER 2026 同期亮相"
+    ],
+    "url": "https://arxiv.org/abs/2604.17958",
+    "links": [
+      [
+        "Outstanding Paper Award",
+        "https://2026.acmmm.org/site/awards.html#:~:text=MINT%2DBench"
+      ],
+      [
+        "PodEval",
+        "https://arxiv.org/abs/2510.00485"
+      ],
+      [
+        "MER 2026",
+        "https://arxiv.org/abs/2604.19417"
+      ]
+    ]
+  },
+  {
+    "date": "2026.11.08",
+    "title": [
+      "At the NCMMSC 2026 Young Researchers Forum, Liumeng Xue gave an invited talk on Evaluating Paralinguistic Capabilities of Speech for Natural Human-Computer Interaction: From Instruction Following to Non-verbal Vocalization.",
+      "薛浏蒙老师在 NCMMSC 2026 青年学者论坛作副语言能力评估特邀报告"
+    ],
+    "url": "https://www.ncmmsc.org.cn/en/news/show.asp?id=62",
+    "links": []
+  },
+  {
+    "date": "2026.11.08",
+    "title": [
+      "Liumeng Xue and collaborators’ three papers at NCMMSC 2026 included SpeechAnnotator (Oral), the ChinaVoices Challenge overview (Oral), and NVV-Locator (Poster).",
+      "SpeechAnnotator、ChinaVoices 挑战赛综述及 NVV-Locator 三篇论文亮相 NCMMSC 2026"
+    ],
+    "url": "https://arxiv.org/abs/2609.09947",
+    "links": [
+      [
+        "ChinaVoices Challenge overview",
+        "https://arxiv.org/abs/2609.03471"
+      ],
+      [
+        "NVV-Locator",
+        "https://arxiv.org/abs/2609.09940"
       ]
     ]
   },
   {
     "date": "2026.11.07",
     "title": [
-      "ChinaVoices Challenge at NCMMSC 2026",
-      "团队参与组织 NCMMSC 2026 ChinaVoices 中文多方言语音识别挑战赛"
+      "Liumeng Xue and collaborators co-organized the ChinaVoices Challenge on multi-dialect Chinese speech recognition at NCMMSC 2026.",
+      "薛浏蒙老师参与组织 NCMMSC 2026 ChinaVoices 中文多方言语音识别挑战赛"
     ],
     "url": "https://aslp-lab.github.io/ChinaVoices-Challenge/",
     "links": []
+  },
+  {
+    "date": "2026.11.07",
+    "title": [
+      "Liumeng Xue co-organized the NCMMSC 2026 special session on Spatial Hearing and Human-Robot Interaction for Embodied Intelligence.",
+      "薛浏蒙老师参与组织 NCMMSC 2026 具身智能空间听觉与人机交互专题"
+    ],
+    "url": "https://www.ncmmsc.org.cn/en/news/show.asp?id=43",
+    "links": []
+  },
+  {
+    "date": "2026.11",
+    "title": [
+      "Liumeng Xue and collaborators released M5-TTS, a compact text-to-speech model supporting multiple languages and dialects.",
+      "轻量级多语言、多方言语音合成模型 M5-TTS 发布"
+    ],
+    "url": "https://arxiv.org/abs/2611.10162",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/ASLP-lab/M5-TTS"
+      ]
+    ]
+  },
+  {
+    "date": "2026.10.22",
+    "title": [
+      "Liumeng Xue and collaborators released DRAMA-Eval, a benchmark for context-aware, multi-turn, multi-speaker speech generation.",
+      "上下文感知的多轮多说话人语音生成评测基准 DRAMA-Eval 发布"
+    ],
+    "url": "https://arxiv.org/abs/2610.31796",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/ASLP-lab/DRAMA-Eval"
+      ],
+      [
+        "Dataset",
+        "https://huggingface.co/datasets/ASLP-lab/DRAMA-Eval"
+      ]
+    ]
+  },
+  {
+    "date": "2026.10.02",
+    "title": [
+      "Liumeng Xue and collaborators co-organized the 2nd MLC-SLM Challenge and Workshop at INTERSPEECH 2026 in Sydney. The challenge drew 91 teams worldwide.",
+      "第二届 MLC-SLM 挑战赛与研讨会在悉尼 INTERSPEECH 2026 举行，吸引全球 91 支队伍"
+    ],
+    "url": "https://www.nexdata.ai/competition/mlc-slm",
+    "links": [
+      [
+        "Overview paper",
+        "https://arxiv.org/abs/2609.27514"
+      ]
+    ]
+  },
+  {
+    "date": "2026.10.01",
+    "title": [
+      "Liumeng Xue and collaborators’ long papers NVV-SuperBench and Iterate to Differentiate were both selected for oral presentations at INTERSPEECH 2026.",
+      "NVV-SuperBench 与 Iterate to Differentiate 入选 INTERSPEECH 2026 长文口头报告"
+    ],
+    "url": "https://www.isca-archive.org/interspeech_2026/xue26c_interspeech.html",
+    "links": [
+      [
+        "Iterate to Differentiate",
+        "https://www.isca-archive.org/interspeech_2026/shen26d_interspeech.html"
+      ],
+      [
+        "NVV-SuperBench demo",
+        "https://lmxue.github.io/NVV-SuperBench/"
+      ],
+      [
+        "GitHub",
+        "https://github.com/lmxue/NVV-SuperBench"
+      ]
+    ]
+  },
+  {
+    "date": "2026.09.29",
+    "title": [
+      "Liumeng Xue and collaborators introduced WenetSpeech-Min, an open corpus of about 10,000 hours of Minnan speech with paired Minnan and Mandarin transcripts.",
+      "WenetSpeech-Min 发布，开放约一万小时闽南语语音及闽南语、普通话双语转写"
+    ],
+    "url": "https://arxiv.org/abs/2609.36834",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/ASLP-lab/WenetSpeech-Min-Repo"
+      ]
+    ]
+  },
+  {
+    "date": "2026.09",
+    "title": [
+      "Liumeng Xue and collaborators released YuE2, which unifies symbolic and audio music generation.",
+      "YuE2 发布，统一符号音乐与音频音乐生成"
+    ],
+    "url": "https://github.com/multimodal-art-projection/YuE",
+    "links": [
+      [
+        "Technical report",
+        "https://arxiv.org/abs/2609.33757"
+      ]
+    ]
+  },
+  {
+    "date": "2026.08",
+    "title": [
+      "Liumeng Xue and collaborators’ paper Prompt2Binaural on controllable binaural speech synthesis is now available in IEEE Transactions on Cognitive and Developmental Systems.",
+      "可控双耳语音合成研究 Prompt2Binaural 发表于 IEEE TCDS"
+    ],
+    "url": "https://doi.org/10.1109/TCDS.2026.3728163",
+    "links": []
+  },
+  {
+    "date": "2026.04.07",
+    "title": [
+      "S2S-Arena: Evaluating Paralinguistic Instruction Following in Speech-to-Speech Models was accepted to the ACL 2026 main conference.",
+      "副语言指令跟随评测 S2S-Arena 获 ACL 2026 主会录用"
+    ],
+    "url": "https://aclanthology.org/2026.acl-long.1615/",
+    "links": []
+  },
+  {
+    "date": "2026.01.26",
+    "title": [
+      "AudioX: A Unified Framework for Anything-to-Audio Generation and YuE: Scaling Open Foundation Models for Long-Form Music Generation are accepted by ICLR 2026.",
+      "AudioX 与 YuE 获 ICLR 2026 录用"
+    ],
+    "url": "https://zeyuet.github.io/AudioX/",
+    "links": [
+      [
+        "YuE: Scaling Open Foundation Models for Long-Form Music Generation",
+        "https://map-yue.github.io/"
+      ]
+    ]
+  },
+  {
+    "date": "2026.01.08",
+    "title": [
+      "SLAM-LLM: A Modular, Open-Source Multimodal Large Language Model Framework and Best Practice for Speech, Language, Audio and Music Processing is accepted by IEEE Journal of Selected Topics in Signal Processing.",
+      "开源多模态大语言模型框架 SLAM-LLM 获 IEEE JSTSP 录用"
+    ],
+    "url": "https://ieeexplore.ieee.org/abstract/document/11346946/",
+    "links": []
+  },
+  {
+    "date": "2025.09.26",
+    "title": [
+      "LLM4MA Workshop@ISMIR 2025 is launched.",
+      "ISMIR 2025 LLM4MA 研讨会启动"
+    ],
+    "url": "https://m-a-p.ai/LLM4Music/",
+    "links": []
+  },
+  {
+    "date": "2025.03.19",
+    "title": [
+      "Apple’s Josh Gardner invited Liumeng Xue to present Audio-FLAN.",
+      "薛浏蒙老师应苹果公司 Josh Gardner 邀请作 Audio-FLAN 报告"
+    ],
+    "url": "https://scholar.google.com/citations?user=SSq1t_YAAAAJ&hl=en",
+    "links": [
+      [
+        "Audio-FLAN",
+        "https://github.com/lmxue/Audio-FLAN"
+      ]
+    ]
+  },
+  {
+    "date": "2025.03.03",
+    "title": [
+      "Spark-TTS: An Efficient LLM-Based Text-to-Speech Model with Single-Stream Decoupled Speech Tokens is released.",
+      "单流解耦语音令牌合成模型 Spark-TTS 发布"
+    ],
+    "url": "https://arxiv.org/pdf/2503.01710?",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/SparkAudio/Spark-TTS"
+      ],
+      [
+        "Demo",
+        "https://sparkaudio.github.io/spark-tts/"
+      ]
+    ]
+  },
+  {
+    "date": "2025.02.23",
+    "title": [
+      "Audio-FLAN: An Instruction-Following Dataset for Unified Understanding and Generation of Speech, Music, and Sound is released.",
+      "语音、音乐与声音统一理解和生成指令数据集 Audio-FLAN 发布"
+    ],
+    "url": "https://arxiv.org/pdf/2502.16584",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/lmxue/Audio-FLAN"
+      ],
+      [
+        "HuggingFace",
+        "https://huggingface.co/datasets/HKUSTAudio/Audio-FLAN-Dataset"
+      ],
+      [
+        "!Selected as one of the Best Audio Papers of 2025!",
+        "https://cslikai.cn/Best-Audio-Paper-2025/"
+      ]
+    ]
+  },
+  {
+    "date": "2025.02.06",
+    "title": [
+      "Llasa: Scaling Train-Time and Inference-Time Compute for Llama-based Speech Synthesis is released.",
+      "基于 Llama 的语音合成模型 Llasa 发布"
+    ],
+    "url": "https://arxiv.org/pdf/2502.04128",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/zhenye234/LLaSA_training"
+      ],
+      [
+        "Demo",
+        "https://llasatts.github.io/llasatts/"
+      ]
+    ]
+  },
+  {
+    "date": "2025.01.18",
+    "title": [
+      "YuE: Scaling Open Foundation Models for Long-Form Music Generation is released.",
+      "长篇音乐生成开源模型 YuE 发布"
+    ],
+    "url": "https://arxiv.org/pdf/2503.08638?",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/multimodal-art-projection/YuE"
+      ],
+      [
+        "Demo",
+        "https://map-yue.github.io/"
+      ]
+    ]
+  },
+  {
+    "date": "2024.08.30",
+    "title": [
+      "Amphion: An Open-Source Audio, Music and Speech Generation Toolkit is accepted by IEEE SLT 2024.",
+      "音频、音乐和语音生成工具包 Amphion 获 IEEE SLT 2024 录用"
+    ],
+    "url": "https://arxiv.org/abs/2312.09911",
+    "links": []
+  },
+  {
+    "date": "2024.08.30",
+    "title": [
+      "Leveraging Diverse Semantic-based Audio Pretrained Models for Singing Voice Conversion is accepted by IEEE SLT 2024.",
+      "利用多种语义音频预训练模型进行歌声转换的研究获 IEEE SLT 2024 录用"
+    ],
+    "url": "https://arxiv.org/abs/2310.11160",
+    "links": []
+  },
+  {
+    "date": "2024.08.20",
+    "title": [
+      "The ISCSLP 2024 Conversational Voice Clone (CoVoC) Challenge: Tasks, Results and Findings is accepted by ISCSLP 2024.",
+      "对话语音克隆挑战赛 CoVoC 综述获 ISCSLP 2024 录用"
+    ],
+    "url": "https://arxiv.org/abs/2411.00064",
+    "links": []
+  },
+  {
+    "date": "2024.08.20",
+    "title": [
+      "SingVisio is accepted by Computers & Graphics.",
+      "SingVisio 获 Computers & Graphics 录用"
+    ],
+    "url": "https://arxiv.org/abs/2402.12660",
+    "links": []
+  },
+  {
+    "date": "2024.06.13",
+    "title": [
+      "Multi-Level Temporal-Channel Speaker Retrieval for Zero-Shot Voice Conversion is accepted and published by TASLP.",
+      "零样本音色转换中的多层次时间与通道说话人检索研究发表于 TASLP"
+    ],
+    "url": "https://ieeexplore.ieee.org/abstract/document/10542423",
+    "links": []
+  },
+  {
+    "date": "2024.06.04",
+    "title": [
+      "WenetSpeech4TTS, Single-Codec, TACA-Audiobook are accepted by INTERSPEECH2024.",
+      "WenetSpeech4TTS、Single-Codec 和 TACA-Audiobook 获 INTERSPEECH 2024 录用"
+    ],
+    "url": "https://arxiv.org/abs/2406.05763",
+    "links": [
+      [
+        "Single-Codec",
+        "https://www.arxiv.org/abs/2406.07422"
+      ],
+      [
+        "TACA-Audiobook",
+        "https://arxiv.org/abs/2406.05672"
+      ]
+    ]
+  },
+  {
+    "date": "2024.05.31",
+    "title": [
+      "Conversational Voice Clone Challenge (CoVoC) is launched.",
+      "对话语音克隆挑战赛 CoVoC 启动"
+    ],
+    "url": "https://www.magicdatatech.com/iscslp-2024",
+    "links": []
+  },
+  {
+    "date": "2024.02.28",
+    "title": [
+      "IEEE SLT 2024 is launched.",
+      "IEEE SLT 2024 启动"
+    ],
+    "url": "https://2024.ieeeslt.org",
+    "links": []
+  },
+  {
+    "date": "2023.12.18",
+    "title": [
+      "Amphion released. Co-founder Liumeng Xue built the shared generation framework, led TTS reproduction and checkpoint releases, and developed SingVisio.",
+      "Amphion 开源音频、音乐与语音生成平台发布。联合发起人薛浏蒙老师搭建了统一生成框架，牵头复现语音合成模型、发布预训练权重并开发歌声转换可视化平台 SingVisio。"
+    ],
+    "url": "https://arxiv.org/abs/2312.09911",
+    "links": [
+      [
+        "Github",
+        "https://github.com/open-mmlab/Amphion"
+      ],
+      [
+        "HuggingFace",
+        "https://huggingface.co/amphion"
+      ],
+      [
+        "SingVisio",
+        "https://arxiv.org/abs/2402.12660"
+      ],
+      [
+        "Try it",
+        "https://dsvc.openmmlab.org.cn/"
+      ]
+    ]
   }
 ])
 records.news.sort((a,b)=>b.date.localeCompare(a.date))
@@ -122,7 +557,7 @@ function render(){
   a.rel='noopener noreferrer'
   return a
  }
- body.append(link(item.title[zh]+' ↗',item.url))
+ body.append(item.url?link(item.title[zh]+' ↗',item.url):item.title[zh])
  if(item.links?.length){
   const extra=document.createElement('div')
   extra.className='related'
