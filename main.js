@@ -3,7 +3,6 @@ const pages={
 }
 // Add records as {title: ['English','中文'], date: '2026', url: '...'}.
 const records={about:[],news:[
- {date:'2026.12',title:['ASLP@NJU and ASLP@NPU take second place in the ICASSP 2027 Audio Editing Challenge single-model track with Muguet','ASLP@NJU 与 ASLP@NPU 联合团队凭 Muguet 获 ICASSP 2027 音频编辑挑战赛单模型赛道亚军'],url:'https://lmxue.github.io/'},
 {"date": "2026.12.01", "title": ["Speech Generation for Interactive Intelligence — Liumeng Xue’s Annual Meeting Talk", "《面向交互智能的语音生成》｜根据薛浏蒙教授声学楼年会报告整理"], "url": "https://mp.weixin.qq.com/s/fY1zQaeqPU7FsNSz5w2sGg"},
 {"date": "2026.11.30", "title": ["MINT-Bench wins an Outstanding Paper Award at ACM MM 2026", "喜报！指令跟随TTS基准MINT-Bench 获得 ACM MM 2026 杰出论文奖"], "url": "https://mp.weixin.qq.com/s/eOmlb9GKke04pHSonvryyg"},
 {"date": "2026.11.10", "title": ["ISCSLP 2026 · LALM-NVV: Continuous Autoregressive Nonverbal Vocalization Synthesis with LALM Feedback and Preference Optimization", "ISCSLP 2026 | LALM-NVV：基于 LALM 反馈偏好优化的连续自回归非语言发声生成"], "url": "https://mp.weixin.qq.com/s/RqDi-vAGaF7VKVFm2qZfaQ"},
@@ -11,7 +10,79 @@ const records={about:[],news:[
 {"date": "2026.10.19", "title": ["NVVSpeech Challenge at ISCSLP 2026 · Schedule and resources for nonverbal vocalization understanding and generation", "竞赛日程和资源公布｜NVVSpeech Challenge@ISCSLP 2026：聚焦非语言发声语音理解与生成"], "url": "https://mp.weixin.qq.com/s/BiwJdjR1U6uAWIq4AZ00WQ"},
 {"date": "2026.09.23", "title": ["Eight papers from ASLP at NPU and NJU accepted at ISCSLP 2026", "ASLP@NPU&NJU实验室8篇论文被ISCSLP 2026录用"], "url": "https://mp.weixin.qq.com/s/whkARXSzIiivmZDsePTYJw"},
 {"date": "2026.09.14", "title": ["NVVSpeech Challenge at ISCSLP 2026 · Final results announced", "让 AI 听懂并表达“语言之外的声音”｜NVVSpeech Challenge@ISCSLP 2026 最终结果揭晓"], "url": "https://mp.weixin.qq.com/s/U294Ra-o1tK-BOMuvLslzA"}],
- research:[],people:[],publications:[],projects:[{title:['Muguet · Audio Editing','Muguet · 音频编辑'],url:'https://github.com/NJU-ASLP/Muguet'}],contact:[]}
+ research:[],people:[],publications:[],projects:['Muguet','NIELLE'].map(name=>({title:[name,name],url:'https://nju-aslp.github.io/'+name+'/',links:[['GitHub','https://github.com/NJU-ASLP/'+name]]})),contact:[]}
+records.news.push(...[
+  {
+    "date": "2026.12.14",
+    "title": [
+      "SmartGlasses Challenge at IEEE SLT 2026 in Palermo",
+      "团队参与组织 IEEE SLT 2026 SmartGlasses 挑战赛"
+    ],
+    "url": "https://aslp-lab.github.io/SmartGlasses/",
+    "links": []
+  },
+  {
+    "date": "2026.12.11",
+    "title": [
+      "VoiceJudge released for multidimensional speech evaluation and post-training",
+      "VoiceJudge 发布：面向多维语音评估与后训练的奖励模型"
+    ],
+    "url": "https://arxiv.org/abs/2612.18832",
+    "links": [
+      [
+        "GitHub",
+        "https://github.com/ASLP-lab/VoiceJudge"
+      ],
+      [
+        "Hugging Face",
+        "https://huggingface.co/collections/ASLP-lab/voicejudge"
+      ]
+    ]
+  },
+  {
+    "date": "2026.12",
+    "title": [
+      "Preference Optimization for Non-Verbal Vocalization Synthesis published in IEEE Signal Processing Letters",
+      "非语言发声合成偏好优化研究发表于 IEEE Signal Processing Letters"
+    ],
+    "url": "https://doi.org/10.1109/LSP.2026.3762497",
+    "links": []
+  },
+  {
+    "date": "2026.11.15",
+    "title": [
+      "NVVSpeech Challenge at ISCSLP 2026",
+      "团队参与组织 ISCSLP 2026 NVVSpeech 挑战赛"
+    ],
+    "url": "https://nvvspeech-challenge.github.io/",
+    "links": [
+      [
+        [
+          "Overview paper",
+          "综述论文"
+        ],
+        "https://arxiv.org/abs/2610.16076"
+      ],
+      [
+        [
+          "Final results",
+          "最终结果"
+        ],
+        "https://nvvspeech-challenge.github.io/NVVSpeech-Challenge-Leaderboard/"
+      ]
+    ]
+  },
+  {
+    "date": "2026.11.07",
+    "title": [
+      "ChinaVoices Challenge at NCMMSC 2026",
+      "团队参与组织 NCMMSC 2026 ChinaVoices 中文多方言语音识别挑战赛"
+    ],
+    "url": "https://aslp-lab.github.io/ChinaVoices-Challenge/",
+    "links": []
+  }
+])
+records.news.sort((a,b)=>b.date.localeCompare(a.date))
 const $=q=>document.querySelector(q)
 let zh=Number(localStorage.getItem('language')==='zh')
 const groups={faculty:['Faculty','教师'],phd:['PhD Students','博士生'],masters:['Master’s Students','硕士生'],undergrad:['Undergraduates','本科生'],alumni:['Alumni','毕业学生'],visiting:['Visiting Scholars','访问学者']}
@@ -35,18 +106,36 @@ function render(){
  $('#content').innerHTML='<h2>'+(home?(zh?'最新动态':'Latest News'):pages[page][zh])+'</h2>'
  const list=home?records.news.slice(0,4):records[section]
  for(const item of list){
- const a=document.createElement(item.url?'a':'div')
- a.className='row'
- if(item.url)a.href=item.url
- a.innerHTML=(item.date?'<small>'+(zh&&item.date==='WeChat'?'公众号':item.date)+'</small>':'')+'<div>'+item.title[zh]+'</div><span>↗</span>'
- a.target='_blank';a.rel='noopener noreferrer'
- $('#content').append(a)
+ const row=document.createElement('div')
+ row.className='row'
+ if(item.date){
+  const stamp=document.createElement('small')
+  stamp.textContent=item.date
+  row.append(stamp)
+ }
+ const body=document.createElement('div')
+ function link(label,url){
+  const a=document.createElement('a')
+  a.href=url
+  a.textContent=label
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  return a
+ }
+ body.append(link(item.title[zh]+' ↗',item.url))
+ if(item.links?.length){
+  const extra=document.createElement('div')
+  extra.className='related'
+  for(const [label,url] of item.links)extra.append(link(Array.isArray(label)?label[zh]:label,url))
+  body.append(extra)
+ }
+ row.append(body)
+ $('#content').append(row)
  }
  if(page==='people'){
  const links=Object.entries(groups).map(([id,label])=>'<a href="#people/'+id+'" '+(active===id?'aria-current="page"':'')+'>'+label[zh]+'</a>').join('')
  $('#content').innerHTML='<div class="members"><aside><strong>'+pages.people[zh]+'</strong>'+links+'</aside><section id="roster"><h2>'+groups[active][zh]+'</h2></section></div>'
  if(active!=='faculty'){
- $('#roster').insertAdjacentHTML('beforeend','<p class="empty">'+(zh?'成员信息待更新。':'Member information coming soon.')+'</p>')
  return
  }
  
