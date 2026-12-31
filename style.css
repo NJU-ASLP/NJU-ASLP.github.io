@@ -26,3 +26,14 @@ h2 a,.intro a{margin-left:auto;color:var(--purple);font-size:15px;letter-spacing
 @media(max-width:1050px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:16px 6%;background:white;gap:3px}nav.open{display:grid}nav a{width:fit-content}}
 @media(max-width:700px){#hero .wrap{padding:42px 0 36vw}#name{max-width:100%}.tower{width:96%;right:-6%}#slides{margin-top:12px}h2{font-size:24px}.intro img{display:none}.intro{padding:25px 6%}}
 @media(prefers-reduced-motion:reduce){canvas,.tower{transition:none}}
+#hero{background:linear-gradient(90deg,rgba(20,12,45,.79),rgba(21,16,46,.33) 56%,transparent),url(campus.png) center 52%/cover;color:white}
+#hero .wrap{padding:clamp(95px,10vw,165px) 0}
+#uni,#name{color:white}#uni:before{background:#d9b9ff}
+#name{max-width:560px;text-shadow:0 1px 5px #16102c}
+.row{font-size:17px;line-height:1.6;padding:20px 0}
+.row small{min-width:85px;font-weight:600}
+.row span{color:#73298b}
+.person{display:flex;align-items:center;gap:36px;padding:30px 0;line-height:1.8;border-top:1px solid #ede6ef}
+.person img{width:175px;border-radius:6px}.person h3{font-size:28px;margin:0}.person a{color:#692682}
+footer{background:#17151b;color:#c3bdca}footer .wrap{display:block;padding:38px 0;line-height:1.9}footer b{color:white}footer .wrap>div:first-child{margin-bottom:15px}footer div a:hover,footer div div a{color:#dab5ef}
+@media(max-width:700px){.person{align-items:start;flex-direction:column;gap:15px}.row{flex-wrap:wrap;gap:6px}.row small{width:100%}.row div{flex:1}#hero .wrap{padding:90px 0}#name{font-size:17px}}
