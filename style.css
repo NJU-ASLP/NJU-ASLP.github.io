@@ -63,3 +63,11 @@ footer{background:#17151b;color:#c3bdca}footer .wrap{display:block;padding:38px 
 .paper a:hover{background:#692682;color:white}
 .paper details{color:#635b6c;font-size:14px;margin-top:5px}
 .paper summary{cursor:pointer}
+.direction{padding:27px 0;border-top:1px solid #e4ddea}
+.direction h3{margin:0;font-size:23px;color:#35223f}
+.direction p{line-height:1.8;color:#504657;max-width:90ch}
+.direction strong{font-size:14px;color:#70657b}
+.direction ul{padding-left:20px;margin-bottom:0}
+.direction li{margin:9px 0;line-height:1.55;color:#692682}
+.direction a:hover{text-decoration:underline}
+.paper details b{color:var(--purple)}

@@ -533,6 +533,23 @@ function aboutText(){
  ]
  return '<div class="about-copy">'+paragraphs.map(t=>'<p>'+t+'</p>').join('')+'</div>'
 }
+const directions=[
+ [['Speech synthesis and voice control','语音合成与声音控制'],
+ ['We study how speech models can follow instructions about voice, rhythm and pronunciation across languages and dialects, while preserving a speaker’s identity.','我们研究如何让语音合成模型在不同语言和方言之间保持说话人的音色，并根据文本指令调整语速、重音和发音。'],
+ ['2611.10162','2503.01710','2502.04128']],
+ [['Expressive speech and conversation','情感表达与自然语音交互'],
+ ['Laughter, sighs and pauses can change the meaning of a conversation. We study how models locate and generate these cues, and how dialogue history shapes the delivery of each turn.','一句话里的笑声、叹息和停顿会改变听者对说话人意图的理解。我们研究如何识别这些声音出现的位置，以及如何结合多轮对话的上下文，在合适的时刻生成自然的语气和非语言声音。'],
+ ['2609.11260','2609.09940','2610.16076']],
+ [['Audio and music generation','音频与音乐生成及编辑'],
+ ['We explore how text, images and video can guide sound generation, how musical scores relate to recorded audio, and how to edit a sound without changing the rest of a scene.','我们研究如何根据文字、图像和视频生成匹配场景的声音，如何在乐谱与音乐音频之间建立联系，以及如何只编辑指定声音、保留其余声场细节。'],
+ ['2612.29252','2503.10522','2609.33757']],
+ [['Multilingual speech recognition and data','多语言语音识别与数据资源'],
+ ['We build speech corpora and study how data selection and annotation affect recognition across dialects, languages and recording conditions.','我们关注方言和多语言场景中的语音识别，通过建设语音语料库、筛选不同来源的数据和改进标注方法，研究如何提高模型在不同口音和录音条件下的识别能力。'],
+ ['2609.36834','2609.09929','2609.03471']],
+ [['Evaluation and human preferences','语音生成评测与人类偏好'],
+ ['We test whether generated speech follows detailed instructions and stays coherent across speakers and turns. We also train reward models to capture how listeners judge speech quality.','我们评估合成语音能否遵循细致的表达指令，以及多人对话中的音色和语气能否保持连贯。我们还研究如何用奖励模型刻画听者对语音质量的判断。'],
+ ['2612.18832','2604.17958','2610.31796']]
+]
 function render(){
  const [key,group]=location.hash.slice(1).split("/")
  const active=Object.hasOwn(groups,group)?group:"faculty"
@@ -551,6 +568,26 @@ function render(){
 
  const section=home?'news':page
  $('#content').innerHTML='<h2>'+(home?(zh?'最新动态':'Latest News'):pages[page][zh])+'</h2>'
+ if(page==='research'){
+  for(const [name,desc,ids] of directions){
+   const block=document.createElement('section')
+   block.className='direction'
+   block.innerHTML='<h3>'+name[zh]+'</h3><p>'+desc[zh]+'</p><strong>'+(zh?'代表性论文':'Selected papers')+'</strong><ul></ul>'
+   for(const id of ids){
+    const paper=papers.find(p=>p.id===id)
+    const li=document.createElement('li')
+    const a=document.createElement('a')
+    a.href='https://arxiv.org/abs/'+id
+    a.textContent=paper.title+' ↗'
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    li.append(a)
+    block.querySelector('ul').append(li)
+   }
+   $('#content').append(block)
+  }
+  return
+ }
  if(page==='publications'){
   let year
   for(const paper of papers){
@@ -565,7 +602,15 @@ function render(){
    const byline=document.createElement('details')
    const summary=document.createElement('summary')
    summary.textContent=paper.authors.slice(0,3).join(', ')+(zh?' 等':' et al.')+' · '+paper.venue
-   byline.append(summary,paper.authors.join(', '))
+   byline.append(summary)
+   paper.authors.forEach((name,i)=>{
+    if(i)byline.append(', ')
+    if(name==='Liumeng Xue'){
+     const b=document.createElement('b')
+     b.textContent=name
+     byline.append(b)
+    }else byline.append(name)
+   })
    entry.append(title)
    for(const [label,url] of [['arXiv','https://arxiv.org/abs/'+paper.id],['Code',paper.code&&'https://github.com/'+paper.code]]){
     if(!url)continue
