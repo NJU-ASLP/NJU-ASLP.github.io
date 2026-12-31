@@ -8,7 +8,7 @@ let zh=Number(localStorage.getItem('language')==='zh')
 function render(){
  const key=location.hash.slice(1), page=Object.hasOwn(pages,key)?key:'home', home=page==='home'
  document.documentElement.lang=zh?'zh-CN':'en'
- document.title=pages[page][zh]+' · NJU-ASLP Lab'
+ document.title=pages[page][zh]+' · ASLP@NJU'
  $('#lang').textContent=zh?'EN':'中文'
  $('nav').innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" '+(page===k?'class="active" aria-current="page"':'')+'>'+v[zh]+'</a>').join('')
  $('nav').classList.remove('open')
@@ -30,37 +30,39 @@ function render(){
  }
  if(!list.length)$('#content').insertAdjacentHTML('beforeend','<div class="empty">'+(zh?'内容将于近期更新。':home?'No announcements yet.':'Coming soon.')+'</div>')
  if(home && records.news.length>4)$('#content').insertAdjacentHTML('beforeend','<a href="#news">'+(zh?'全部动态':'All news')+' →</a>')
- if(section==='projects'||section==='contact')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">NJU-ASLP · GitHub <span>↗</span></a>')
+ if(section==='projects'||section==='contact')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">ASLP@NJU · GitHub <span>↗</span></a>')
+ $('#content').hidden=home&&!list.length
+ $('#links').hidden=!home
+ $('#links').innerHTML=['research','people','publications'].map((id,i)=>'<a href="#'+id+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+icons[i]+'"/></svg><strong>'+pages[id][zh]+'</strong><span>↗</span></a>').join('')
  if(home)draw()
 }
 $('#lang').onclick=()=>{zh=1-zh;localStorage.setItem('language',zh?'zh':'en');render()}
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 window.onhashchange=()=>{render();scrollTo(0,0)}
+const icons=['M4 21v6m6-13v20m7-26v32m7-25v18m7-23v28m7-21v14m6-10v6','M30 15a7 7 0 1 1-14 0 7 7 0 1 1 14 0M10 40v-3a13 11 0 0 1 26 0v3M35 10a6 6 0 0 1 0 12m2 5q7 2 7 11M11 10a6 6 0 0 0 0 12M9 27q-7 2-7 11','M24 14Q16 8 4 10v27q12-2 20 4 8-6 20-4V10Q32 8 24 14v27M10 18l8 1m-8 6 8 1m12-7 8-1m-8 8 8-1']
+let mode=0
 function draw(){
-const c=$('canvas'),w=c.clientWidth,h=c.clientHeight
-if(!w)return
-const d=Math.min(2,devicePixelRatio),g=c.getContext('2d')
-c.width=w*d;c.height=h*d;g.scale(d,d)
-for(let k=0;k<3;k++){
- const col=['108,22,158','121,77,222','183,87,199'][k]
- const grad=g.createLinearGradient(0,0,w,0)
- grad.addColorStop(.25,'rgba('+col+',0)')
- grad.addColorStop(.55,'rgba('+col+',.16)')
- grad.addColorStop(.8,'rgba('+col+',.65)')
- grad.addColorStop(1,'rgba('+col+',.27)')
- g.strokeStyle=grad;g.lineWidth=.85
- for(let i=0;i<76;i++){
- const t=i/75
- g.beginPath()
- for(let x=w*.25;x<=w+2;x+=1.5){
- const u=x/w,amp=Math.exp(-(((u-.81)/.245)**2))
- const y=.57+amp*(.29*Math.sin(15*u+2.5*t+k*.72-1.75)+.16*(t-.5)*Math.cos(25*u+k)+.12*Math.sin(7*u+k)-.045)
- g.lineTo(x,h*y)
- }
- g.stroke()
+ const c=$('canvas'),w=c.clientWidth,h=c.clientHeight
+ if(!w)return
+ $('#modes').innerHTML=['Audio','Speech','Language'].map((label,i)=>'<button aria-pressed="'+(i===mode)+'" data-mode="'+i+'">'+(zh?['音频','语音','语言'][i]:label)+'</button>').join('')
+ const d=Math.min(2,devicePixelRatio),g=c.getContext('2d')
+ c.width=w*d;c.height=h*d;g.scale(d,d)
+ g.globalCompositeOperation='lighter'
+ const {sin,cos,PI}=Math,scale=Math.min(w*.405,h*.41)
+ for(let j=0;j<95;j++){
+  const v=j*2*PI/95
+  g.fillStyle='hsla('+(250+37*sin(v)+16*mode)+',90%,72%,'+(.37+.18*cos(v))+')'
+  for(let i=0;i<490;i++){
+   const u=i*2*PI/490, a=u*(mode+3)+.48*sin(2*u), r=.72+.17*cos(a)+(.21+.09*sin(3*u))*cos(v+a)
+   let x=r*cos(u),y=r*sin(u),z=.32*sin(v+a)+.23*sin(a)
+   if(mode===1){x=2*i/490-1;y=.72*sin(10*x+v*.45)*Math.exp(-2*x*x)+.18*cos(v);z=.22*sin(v+u)}
+   if(mode===2){x=.89*cos(u)*cos(v);y=.91*sin(u);z=.88*cos(u)*sin(v)+.12*cos(8*u+3*v)}
+   const size=.85+.48*(1+z)
+   g.fillRect(w*.5+scale*(x+.29*y),h*.48+scale*(.82*y-.45*x+.61*z),size,size)
+  }
  }
 }
-}
+$('#modes').onclick=e=>{if(e.target.dataset.mode){mode=Number(e.target.dataset.mode);draw()}}
 window.onresize=draw
 render()
