@@ -1,5 +1,5 @@
 const pages={
- home:['Home','首页'],about:['About Us','关于我们'],news:['News','新闻公告'],research:['Research','研究方向'],people:['Lab Members','实验室成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目'],contact:['Contact','联系我们']
+ home:['Home','首页'],about:['About Us','关于我们'],news:['News','新闻公告'],research:['Research','研究方向'],people:['Lab Members','实验室成员'],publications:['Publications','论文发表'],projects:['Projects','开源项目']
 }
 // Add records as {title: ['English','中文'], date: '2026', url: '...'}.
 const records={about:[],news:[
@@ -10,7 +10,7 @@ const records={about:[],news:[
 {"date": "2026.10.19", "title": ["NVVSpeech Challenge at ISCSLP 2026 · Schedule and resources for nonverbal vocalization understanding and generation", "竞赛日程和资源公布｜NVVSpeech Challenge@ISCSLP 2026：聚焦非语言发声语音理解与生成"], "url": "https://mp.weixin.qq.com/s/BiwJdjR1U6uAWIq4AZ00WQ"},
 {"date": "2026.09.23", "title": ["Eight papers from ASLP at NPU and NJU accepted at ISCSLP 2026", "ASLP@NPU&NJU实验室8篇论文被ISCSLP 2026录用"], "url": "https://mp.weixin.qq.com/s/whkARXSzIiivmZDsePTYJw"},
 {"date": "2026.09.14", "title": ["NVVSpeech Challenge at ISCSLP 2026 · Final results announced", "让 AI 听懂并表达“语言之外的声音”｜NVVSpeech Challenge@ISCSLP 2026 最终结果揭晓"], "url": "https://mp.weixin.qq.com/s/U294Ra-o1tK-BOMuvLslzA"}],
- research:[],people:[],publications:[],projects:['Muguet','NIELLE'].map(name=>({title:[name,name],url:'https://nju-aslp.github.io/'+name+'/',links:[['GitHub','https://github.com/NJU-ASLP/'+name]]})),contact:[]}
+ research:[],people:[],publications:[],projects:['Muguet','NIELLE'].map(name=>({title:[name,name],url:'https://nju-aslp.github.io/'+name+'/',links:[['GitHub','https://github.com/NJU-ASLP/'+name]]}))}
 records.news.push(...[
   {
     "date": "2026.12",
@@ -551,6 +551,33 @@ function render(){
 
  const section=home?'news':page
  $('#content').innerHTML='<h2>'+(home?(zh?'最新动态':'Latest News'):pages[page][zh])+'</h2>'
+ if(page==='publications'){
+  let year
+  for(const paper of papers){
+   if(year!==paper.year){
+    year=paper.year
+    $('#content').insertAdjacentHTML('beforeend','<h3 class="pub-year">'+year+'</h3>')
+   }
+   const entry=document.createElement('article')
+   entry.className='paper'
+   const title=document.createElement('strong')
+   title.textContent=paper.title
+   const byline=document.createElement('details')
+   const summary=document.createElement('summary')
+   summary.textContent=paper.authors.slice(0,3).join(', ')+(zh?' 等':' et al.')+' · '+paper.venue
+   byline.append(summary,paper.authors.join(', '))
+   entry.append(title)
+   for(const [label,url] of [['arXiv','https://arxiv.org/abs/'+paper.id],['Code',paper.code&&'https://github.com/'+paper.code]]){
+    if(!url)continue
+    const chip=document.createElement('a')
+    chip.textContent=label;chip.href=url;chip.target='_blank';chip.rel='noopener noreferrer'
+    entry.append(chip)
+   }
+   entry.append(byline)
+   $('#content').append(entry)
+  }
+  return
+ }
  const list=home?records.news.slice(0,4):records[section]
  for(const item of list){
  const row=document.createElement('div')
@@ -588,9 +615,8 @@ function render(){
  
  $('#roster').insertAdjacentHTML('beforeend','<article class="person"><img src="xue.png" alt="薛浏蒙"><div><h3>'+(zh?'薛浏蒙':'Liumeng Xue')+'</h3><strong>'+(zh?'准聘助理教授 · 特聘研究员 · 博士生导师':'Assistant Professor · PhD Supervisor')+'</strong><p>'+(zh?'研究方向包括语音、音乐与音频理解与生成，情感与拟人化语音交互，具身听觉、空间音频和人机交互。':'Research interests include speech, music and audio understanding and generation, expressive speech interaction, embodied hearing, spatial audio and human–computer interaction.')+'</p><a href="https://is.nju.edu.cn/xlm/main.htm">'+(zh?'学院主页':'Faculty profile')+' ↗</a>　<a href="https://lmxue.github.io/">'+(zh?'个人主页':'Homepage')+' ↗</a>　<a href="mailto:lmxue@nju.edu.cn">lmxue@nju.edu.cn</a></div></article>')
  }
- if(page==='contact')$('#content').insertAdjacentHTML('beforeend','<p>'+$('#school').textContent+'</p>')
- if(!list.length&&!['people','contact'].includes(page))$('#content').insertAdjacentHTML('beforeend','<div class="empty">'+(zh?'内容将于近期更新。':home?'No announcements yet.':'Coming soon.')+'</div>')
- if(section==='projects'||section==='contact')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">ASLP@NJU · GitHub <span>↗</span></a>')
+ if(!list.length&&page!=='people')$('#content').insertAdjacentHTML('beforeend','<div class="empty">'+(zh?'内容将于近期更新。':home?'No announcements yet.':'Coming soon.')+'</div>')
+ if(section==='projects')$('#content').insertAdjacentHTML('beforeend','<a class="row" href="https://github.com/NJU-ASLP">ASLP@NJU · GitHub <span>↗</span></a>')
  if(home){
  $('#content h2').insertAdjacentHTML('beforeend','<a href="#news">'+(zh?'全部新闻':'All news')+' →</a>')
  $('#content').insertAdjacentHTML('beforeend','<section class="about-home"><h2>'+pages.about[zh]+'</h2>'+aboutText()+'</section>')
